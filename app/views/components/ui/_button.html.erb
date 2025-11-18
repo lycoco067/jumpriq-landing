@@ -1,0 +1,69 @@
+<%
+# BankDash Button Component
+text = local_assigns[:text] || "Button"
+variant = local_assigns[:variant] || "primary"
+size = local_assigns[:size] || "md"
+href = local_assigns[:href]
+disabled = local_assigns[:disabled] || false
+full_width = local_assigns[:full_width] || false
+custom_class = local_assigns[:class] || ""
+button_type = local_assigns[:type] || "button"
+data_attrs = local_assigns[:data] || {}
+
+# Variant styles
+variant_classes = {
+  "primary" => "bg-white hover:bg-gray-50 text-black",
+  "secondary" => "bg-white hover:bg-gray-50 text-black",
+  "accent" => "text-black hover:text-black font-medium",
+  "outline" => "border border-gray-300 bg-white text-black hover:bg-gray-50",
+  "ghost" => "bg-white text-black hover:bg-gray-50",
+  "danger" => "bg-white hover:bg-gray-50 text-black"
+}
+
+# Size styles
+size_classes = {
+  "sm" => "px-3 py-1 text-sm",
+  "md" => "px-4 py-2",
+  "lg" => "px-6 py-3 text-lg"
+}
+
+# Base classes
+base_classes = "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500"
+disabled_classes = disabled ? "opacity-50 cursor-not-allowed pointer-events-none" : ""
+width_class = full_width ? "w-full" : ""
+
+# Accent variant background color
+accent_style = variant == "accent" ? "background-color: var(--color-accent-main); border: 1px solid var(--color-accent-main);" : ""
+
+# Combine classes
+final_classes = [
+  base_classes,
+  variant_classes[variant],
+  size_classes[size],
+  width_class,
+  disabled_classes,
+  custom_class
+].compact.join(" ")
+%>
+
+<% if href %>
+  <a href="<%= disabled ? 'javascript:void(0)' : href %>"
+     class="<%= final_classes %>"
+     <% if accent_style.present? %>style="<%= accent_style %>"<% end %>
+     <% if disabled %>aria-disabled="true" tabindex="-1"<% end %>
+     <% data_attrs.each do |key, value| %>
+     data-<%= key.to_s.gsub('_', '-') %>="<%= value %>"
+     <% end %>>
+    <%= text %>
+  </a>
+<% else %>
+  <button type="<%= button_type %>"
+          class="<%= final_classes %>"
+          <% if accent_style.present? %>style="<%= accent_style %>"<% end %>
+          <% if disabled %>disabled<% end %>
+          <% data_attrs.each do |key, value| %>
+          data-<%= key.to_s.gsub('_', '-') %>="<%= value %>"
+          <% end %>>
+    <%= text %>
+  </button>
+<% end %>

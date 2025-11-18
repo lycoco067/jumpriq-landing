@@ -1,0 +1,446 @@
+/*
+ * This is a manifest file that'll be compiled into application.css.
+ *
+ * Tailwind CSS directives
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import feedback system styles */
+@import "feedback";
+@import "actiontext";
+
+/* ChatGPT 스타일 애니메이션 */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out;
+}
+
+/* 사이드바 스크롤바 스타일 */
+.sidebar-scroll-area {
+  /* 기본 상태: 얇은 스크롤바로 항상 표시 */
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: rgba(156, 163, 175, 0.3) transparent; /* Firefox */
+  scroll-behavior: smooth;
+  /* 분석기록 영역에서만 스크롤 가능하도록 제한 */
+  overflow: hidden auto;
+  flex: 1;
+  min-height: 0;
+}
+
+/* 사이드바 프로필 섹션 고정 */
+.profile-section {
+  /* 하단 고정을 위한 추가 보장 */
+  position: relative;
+}
+
+/* 모바일 환경에서 사이드바 프로필 고정 */
+@media (max-width: 768px) {
+  .sidebar-panel-fixed {
+    /* 모바일에서도 전체 높이 확보 */
+    height: 100vh;
+    height: 100dvh; /* Dynamic viewport height for mobile */
+  }
+
+  .sidebar-scroll-area {
+    /* 모바일에서 스크롤 영역 높이 재조정 */
+    max-height: calc(100vh - 160px) !important;
+    max-height: calc(100dvh - 160px) !important;
+  }
+
+  .collapsed-menu {
+    /* 모바일에서 접힌 상태 높이 조정 */
+    height: 100vh;
+    height: 100dvh;
+  }
+}
+
+.sidebar-scroll-area::-webkit-scrollbar {
+  width: 8px; /* Chrome, Safari, Opera */
+}
+
+.sidebar-scroll-area::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 4px;
+}
+
+.sidebar-scroll-area::-webkit-scrollbar-thumb {
+  background-color: rgba(156, 163, 175, 0.4);
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.2s ease;
+}
+
+.sidebar-scroll-area::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(107, 114, 128, 0.6);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* 마우스 호버 + 스크롤 시 더 진한 스크롤바 */
+.sidebar-scroll-area.show-scrollbar {
+  scrollbar-color: rgba(156, 163, 175, 0.8) transparent; /* Firefox */
+}
+
+.sidebar-scroll-area.show-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(156, 163, 175, 0.7);
+}
+
+.sidebar-scroll-area.show-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(107, 114, 128, 0.9);
+}
+
+/* 스크롤 가능한 콘텐츠가 있을 때 추가 스타일 */
+.sidebar-scroll-area.has-scrollable-content {
+  scroll-padding-top: 1rem;
+  scroll-padding-bottom: 1rem;
+}
+
+/* 사이드바 호버 시 스타일 */
+.sidebar-scroll-area.sidebar-hover::-webkit-scrollbar-thumb {
+  background-color: rgba(156, 163, 175, 0.6);
+}
+
+/* 부드러운 스크롤 애니메이션 */
+.sidebar-scroll-area {
+  scroll-snap-type: y proximity;
+}
+
+.sidebar-scroll-area > div > div {
+  scroll-snap-align: start;
+}
+
+/* 사이드바 컨텍스트 메뉴 점 버튼 숨김/표시 */
+.context-menu-button {
+  opacity: 0 !important;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.group:hover .context-menu-button {
+  opacity: 1 !important;
+  visibility: visible;
+}
+
+/* 사이드바 항목 호버 배경색 */
+.sidebar-item {
+  transition: background-color 0.2s ease;
+}
+
+.sidebar-item:hover {
+  background-color: rgb(209, 213, 219) !important; /* gray-300 */
+}
+
+/* Home button active state */
+#home-button.active {
+  background-color: var(--color-accent-main) !important; /* 노란색 */
+  border-color: var(--color-accent-main) !important;
+}
+
+#home-button.active svg {
+  color: #000 !important; /* 노란색 배경에 검은색 아이콘 */
+}
+
+/* 사이드바 패널 고정 스타일 */
+.sidebar-panel-fixed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 256px; /* w-64 */
+  z-index: 40;
+}
+
+/* 프로필바 하단 고정 보장 */
+#sidebar-panel > div:last-child {
+  margin-top: auto;
+}
+
+/* 챗봇 패널 슬라이드 스타일 */
+.chatbot-panel-fixed {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: 384px; /* w-96 */
+  z-index: 40;
+  transform: translateX(100%); /* 기본적으로 숨김 */
+  transition: transform 0.3s ease-in-out;
+}
+
+.chatbot-panel-fixed.open {
+  transform: translateX(0); /* 열린 상태 */
+}
+
+/* 챗봇 패널 배경 오버레이 */
+.chatbot-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 35;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+}
+
+.chatbot-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 섹션 하이라이트 스타일 */
+.section-highlighted {
+  border: 2px solid #3b82f6 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+  transition: all 0.3s ease-in-out !important;
+}
+
+.analysis-layout {
+  position: relative;
+  min-height: 100vh;
+  background-color: #f9fafb;
+  --sidebar-gutter: clamp(0px, calc((100vw - 960px) / 2), 288px);
+  --chatbot-gutter: clamp(0px, calc((100vw - 1280px) / 2), 420px);
+}
+
+.analysis-layout #main-content {
+  margin-left: var(--sidebar-gutter);
+  margin-right: var(--chatbot-gutter);
+  padding: 2.5rem 2rem 4rem;
+}
+
+.analysis-layout .sidebar-panel-fixed.sidebar-collapsed ~ #main-content {
+  margin-left: clamp(0px, calc((100vw - 960px) / 2), 96px);
+}
+
+.analysis-layout.chatbot-closed #main-content {
+  margin-right: 2rem;
+}
+
+@media (max-width: 1440px) {
+  .analysis-layout #main-content {
+    margin-right: clamp(2rem, calc((100vw - 960px) / 2), 320px);
+  }
+}
+
+@media (max-width: 1280px) {
+  .analysis-layout {
+    --sidebar-gutter: clamp(0px, calc((100vw - 840px) / 2), 220px);
+    --chatbot-gutter: clamp(0px, calc((100vw - 1100px) / 2), 320px);
+  }
+
+  .analysis-layout .sidebar-panel-fixed.sidebar-collapsed ~ #main-content {
+    margin-left: clamp(0px, calc((100vw - 840px) / 2), 72px);
+  }
+
+  .analysis-layout.chatbot-closed #main-content {
+    margin-right: 1.5rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .analysis-layout #main-content {
+    margin: 0;
+    padding: 1.5rem 1.25rem 3rem;
+  }
+
+  .analysis-layout .sidebar-panel-fixed,
+  .analysis-layout #chatbot-panel {
+    position: static;
+    width: 100%;
+    height: auto;
+  }
+
+  /* 모바일에서 챗봇 패널 전체 화면으로 표시 */
+  .chatbot-panel-fixed {
+    width: 100vw;
+    max-width: 100vw;
+  }
+
+  .chatbot-panel-fixed.open {
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .analysis-layout {
+    --sidebar-gutter: 0px;
+    --chatbot-gutter: 0px;
+  }
+}
+
+/* 사이드바 Collapsed 상태 스타일 */
+.sidebar-panel-fixed {
+  transition: width 0.3s ease;
+}
+
+.sidebar-panel-fixed.sidebar-initializing {
+  transition: none !important;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.sidebar-panel-fixed.sidebar-initializing ~ #main-content {
+  opacity: 0;
+}
+
+.sidebar-panel-fixed:not(.sidebar-initializing) ~ #main-content {
+  opacity: 1;
+  transition: opacity 0.15s ease;
+}
+
+.sidebar-panel-fixed.sidebar-collapsed {
+  width: 48px; /* w-12 - 더 얇은 아이콘 전용 너비 */
+}
+
+.sidebar-panel-fixed.sidebar-expanded {
+  width: 256px; /* w-64 - 원본 너비 */
+}
+
+/* Collapsed/Expanded 메뉴 표시/숨김 */
+
+/* 기본 상태: collapsed-menu는 숨김, expanded-menu는 표시 */
+.collapsed-menu {
+  display: none;
+}
+
+.expanded-menu {
+  display: block;
+}
+
+/* Collapsed 상태: collapsed-menu 표시, expanded-menu 숨김 */
+.sidebar-collapsed .collapsed-menu {
+  display: flex !important;
+}
+
+.sidebar-collapsed .expanded-menu {
+  display: none !important;
+}
+
+/* Expanded 상태: collapsed-menu 숨김, expanded-menu 표시 */
+.sidebar-expanded .collapsed-menu {
+  display: none !important;
+}
+
+.sidebar-expanded .expanded-menu {
+  display: block !important;
+}
+
+/* Collapsed 상태에서 텍스트 숨김 */
+.sidebar-collapsed .sidebar-text {
+  display: none !important;
+}
+
+/* Collapsed 상태에서 아이콘 중앙 정렬 */
+.sidebar-collapsed .sidebar-menu-item {
+  justify-content: center !important;
+  padding-left: 1rem !important;
+  padding-right: 1rem !important;
+}
+
+/* Collapsed 상태에서 기존 expanded 프로필 섹션 숨김 */
+.sidebar-collapsed .expanded-menu .profile-section {
+  display: none !important;
+}
+
+/* Collapsed 상태에서 새로운 collapsed 프로필 섹션은 collapsed-menu 내부에서 자동 표시 */
+.sidebar-collapsed .collapsed-menu {
+  display: flex !important;
+}
+
+/* Collapsed 상태에서 분석 기록 영역 숨김 */
+.sidebar-collapsed .sidebar-scroll-area {
+  display: none !important;
+}
+
+/* Collapsed 상태에서 섹션 제목 숨김 */
+.sidebar-collapsed .section-title {
+  display: none !important;
+}
+
+/* Collapsed 상태에서 로고와 토글 버튼 레이아웃 */
+.sidebar-collapsed .header-section {
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  padding: 0.75rem !important;
+}
+
+.profile-dropdown {
+  z-index: 60;
+}
+
+.sidebar-collapsed .profile-dropdown {
+  left: calc(100% + 8px) !important;
+  right: auto !important;
+  width: 224px !important;
+}
+
+/* 툴팁 스타일 (Collapsed 상태에서 호버 시 메뉴명 표시) */
+.sidebar-tooltip {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  z-index: 50;
+  margin-left: 0.5rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+/* Collapsed 메뉴 버튼들의 툴팁 */
+.collapsed-menu button:hover .sidebar-tooltip,
+.collapsed-menu a:hover .sidebar-tooltip {
+  opacity: 1;
+}
+
+/* Collapsed 메뉴 버튼 스타일 */
+.collapsed-menu {
+  width: 100%;
+}
+
+.collapsed-menu button,
+.collapsed-menu a {
+  position: relative;
+}
+
+/* 더 얇은 사이드바를 위한 추가 스타일 */
+.sidebar-collapsed {
+  border-right: 1px solid rgba(229, 231, 235, 0.8);
+}
+
+/* collapsed 상태에서 버튼 호버 효과 개선 */
+.collapsed-menu button:hover,
+.collapsed-menu a:hover {
+  background-color: rgba(229, 231, 235, 0.5) !important;
+  transform: scale(1.05);
+  transition: all 0.2s ease;
+}
+
+/* 프로필 아이콘 특별 스타일 */
+.collapsed-menu .mt-auto button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 2px 8px rgba(223, 255, 50, 0.4);
+}

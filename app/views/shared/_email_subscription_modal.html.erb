@@ -1,0 +1,117 @@
+<!-- Email Subscription Modal -->
+<div data-email-modal-target="modal"
+     class="fixed inset-0 z-50 hidden"
+     aria-labelledby="modal-title"
+     role="dialog"
+     aria-modal="true">
+
+  <!-- Overlay backdrop -->
+  <div data-email-modal-target="backdrop"
+       data-action="click->email-modal#closeModal"
+       class="fixed inset-0 backdrop-blur-sm transition-opacity z-40"
+       aria-hidden="true"></div>
+
+  <!-- Modal panel container -->
+  <div class="fixed inset-0 z-50 overflow-y-auto">
+    <div class="flex items-center justify-center min-h-full p-4 text-center sm:p-0">
+
+      <!-- Center helper -->
+      <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+
+      <!-- Modal panel -->
+      <div class="relative inline-block align-bottom rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full border-2"
+           style="background-color: var(--color-accent-main); border-color: var(--color-accent-dark);">
+
+      <!-- Modal Header -->
+      <div class="px-6 pt-6 pb-4">
+        <div class="flex items-start justify-between">
+          <div class="flex items-center gap-3">
+            <%= render "components/ui/icon",
+              name: "mail",
+              size: "md",
+              color: "#000000" %>
+            <h3 class="text-2xl font-bold text-black" id="modal-title">
+              Get Notified
+            </h3>
+          </div>
+          <button type="button"
+                  data-action="click->email-modal#closeModal"
+                  class="text-black hover:text-gray-700 transition-colors">
+            <%= render "components/ui/icon",
+              name: "close",
+              size: "sm",
+              color: "#000000" %>
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="px-6 pb-6">
+        <p class="text-black mb-6">
+          Be the first to receive news of JumpriQ's official launch and special benefits.
+        </p>
+
+        <!-- Success Message (hidden by default) -->
+        <div data-email-modal-target="successMessage"
+             class="hidden mb-4 p-4 rounded-lg border border-green-600 bg-green-100">
+          <div class="flex items-center gap-2">
+            <%= render "components/ui/icon",
+              name: "check",
+              size: "sm",
+              color: "#16a34a" %>
+            <p class="text-green-800 font-semibold">
+              Email successfully registered!
+            </p>
+          </div>
+        </div>
+
+        <!-- Error Message (hidden by default) -->
+        <div data-email-modal-target="errorMessage"
+             class="hidden mb-4 p-4 rounded-lg border border-red-600 bg-red-100">
+          <div class="flex items-center gap-2">
+            <%= render "components/ui/icon",
+              name: "alert",
+              size: "sm",
+              color: "#dc2626" %>
+            <p class="text-red-800 font-semibold" data-email-modal-target="errorText">
+              An error occurred.
+            </p>
+          </div>
+        </div>
+
+        <!-- Email Form -->
+        <form data-action="submit->email-modal#submitEmail"
+              data-email-modal-target="form">
+
+          <div class="mb-4">
+            <%= render "components/ui/input",
+              type: "email",
+              name: "email",
+              label: "Email Address",
+              placeholder: "your@email.com",
+              required: true,
+              data: { email_modal_target: "emailInput" } %>
+          </div>
+
+          <div class="flex gap-3">
+            <%= render "components/ui/button",
+              text: "Register",
+              variant: "primary",
+              type: "submit",
+              class: "flex-1",
+              data: { email_modal_target: "submitButton" } %>
+
+            <%= render "components/ui/button",
+              text: "Cancel",
+              variant: "outline",
+              type: "button",
+              data: { action: "click->email-modal#closeModal" } %>
+          </div>
+
+        </form>
+      </div>
+
+      </div><!-- End modal panel -->
+    </div><!-- End flex container -->
+  </div><!-- End modal panel container -->
+</div><!-- End modal target -->

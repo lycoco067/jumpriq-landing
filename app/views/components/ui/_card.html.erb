@@ -1,0 +1,37 @@
+<%
+# BankDash Style Card Component with variants
+variant ||= "default"
+padding ||= "md"
+hoverable ||= false
+border ||= false
+custom_class = local_assigns[:class] || ""
+
+# Padding classes
+padding_class = case padding
+when "sm" then "p-4"
+when "md" then "p-6"
+when "lg" then "p-8"
+else "p-6"
+end
+
+# Variant classes
+variant_class = case variant
+when "elevated"
+  "bg-white shadow-lg rounded-2xl border border-gray-100"
+when "outlined"
+  "bg-white rounded-2xl border-2 border-gray-200"
+else
+  "bg-white shadow-sm rounded-2xl border border-gray-100"
+end
+
+# Additional modifiers
+hover_class = hoverable ? "hover:shadow-lg hover:-translate-y-1 transition-all duration-200 cursor-pointer" : ""
+border_class = border ? "border-2 border-gray-200" : ""
+
+# Final classes
+card_classes = "#{variant_class} #{padding_class} #{hover_class} #{border_class} #{custom_class}".strip
+%>
+
+<div class="<%= card_classes %>">
+  <%= yield %>
+</div>

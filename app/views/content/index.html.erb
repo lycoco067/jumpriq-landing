@@ -1,0 +1,215 @@
+<div class="min-h-screen bg-white"
+     data-controller="email-modal">
+
+  <!-- Single Container for Everything -->
+  <div class="container mx-auto px-4 py-16 max-w-4xl">
+
+    <div class="bg-white rounded-lg p-8 md:p-12">
+
+      <!-- CTA Section -->
+      <div class="text-center mb-12">
+        <h3 class="text-3xl font-bold text-black mb-4">
+          Get Notified of Service Launch
+        </h3>
+        <p class="text-lg text-gray-700 mb-8">
+          JumpriQ is launching soon!<br>
+          Register your email to be the first to receive news of the official launch and special benefits.
+        </p>
+
+        <%= render "components/ui/button",
+          text: "Get Email Notifications",
+          variant: "accent",
+          size: "lg",
+          data: { action: "click->email-modal#openModal" } %>
+      </div>
+
+      <!-- Divider -->
+      <div class="border-t border-gray-200 my-10"></div>
+
+      <!-- Main Heading -->
+      <div class="text-center mb-10">
+        <h2 class="text-3xl font-bold text-black mb-4">
+          This service is for you if
+        </h2>
+        <p class="text-lg text-gray-700">
+          Don't struggle with investment decisions alone anymore
+        </p>
+      </div>
+
+      <!-- Target Audience List -->
+      <div class="space-y-4 mb-12">
+
+        <!-- Item 1 -->
+        <div class="flex items-start gap-4 p-4 rounded-lg hover:bg-gray-50 transition-colors">
+          <div class="flex-shrink-0 mt-1">
+            <div class="w-2 h-2 rounded-full" style="background-color: var(--color-primary-main);"></div>
+          </div>
+          <p class="text-gray-800 text-lg">
+            You're <span class="text-black font-semibold">still wondering whether to buy</span> after analyzing information
+          </p>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="flex items-start gap-4 p-4 rounded-lg hover:bg-gray-50 transition-colors">
+          <div class="flex-shrink-0 mt-1">
+            <div class="w-2 h-2 rounded-full" style="background-color: var(--color-primary-main);"></div>
+          </div>
+          <p class="text-gray-800 text-lg">
+            You <span class="text-black font-semibold">can't make a decision</span> even after analyzing information
+          </p>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="flex items-start gap-4 p-4 rounded-lg hover:bg-gray-50 transition-colors">
+          <div class="flex-shrink-0 mt-1">
+            <div class="w-2 h-2 rounded-full" style="background-color: var(--color-primary-main);"></div>
+          </div>
+          <p class="text-gray-800 text-lg">
+            You're <span class="text-black font-semibold">overwhelmed by too much information</span>
+          </p>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="flex items-start gap-4 p-4 rounded-lg hover:bg-gray-50 transition-colors">
+          <div class="flex-shrink-0 mt-1">
+            <div class="w-2 h-2 rounded-full" style="background-color: var(--color-primary-main);"></div>
+          </div>
+          <p class="text-gray-800 text-lg">
+            You want <span class="text-black font-semibold">detailed explanations</span> for each piece of information
+          </p>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="flex items-start gap-4 p-4 rounded-lg hover:bg-gray-50 transition-colors">
+          <div class="flex-shrink-0 mt-1">
+            <div class="w-2 h-2 rounded-full" style="background-color: var(--color-primary-main);"></div>
+          </div>
+          <p class="text-gray-800 text-lg">
+            You want to research <span class="text-black font-semibold">companies from various countries</span>, not just the US
+          </p>
+        </div>
+
+        <!-- Item 6 -->
+        <div class="flex items-start gap-4 p-4 rounded-lg hover:bg-gray-50 transition-colors">
+          <div class="flex-shrink-0 mt-1">
+            <div class="w-2 h-2 rounded-full" style="background-color: var(--color-primary-main);"></div>
+          </div>
+          <p class="text-gray-800 text-lg">
+            You're <span class="text-black font-semibold">exhausted from too much irrelevant information</span>
+          </p>
+        </div>
+
+        <!-- Item 7 -->
+        <div class="flex items-start gap-4 p-4 rounded-lg hover:bg-gray-50 transition-colors">
+          <div class="flex-shrink-0 mt-1">
+            <div class="w-2 h-2 rounded-full" style="background-color: var(--color-accent-main);"></div>
+          </div>
+          <p class="text-gray-800 text-lg">
+            You want analysis with <span class="text-black font-semibold">insights from a fund manager with 40 years of experience</span>
+          </p>
+        </div>
+
+        <!-- Item 8 -->
+        <div class="flex items-start gap-4 p-4 rounded-lg hover:bg-gray-50 transition-colors">
+          <div class="flex-shrink-0 mt-1">
+            <div class="w-2 h-2 rounded-full" style="background-color: var(--color-accent-main);"></div>
+          </div>
+          <p class="text-gray-800 text-lg">
+            You want to receive <span class="text-black font-semibold">only information needed for long-term investing</span>
+          </p>
+        </div>
+
+        <!-- Item 9 -->
+        <div class="flex items-start gap-4 p-4 rounded-lg hover:bg-gray-50 transition-colors">
+          <div class="flex-shrink-0 mt-1">
+            <div class="w-2 h-2 rounded-full" style="background-color: var(--color-accent-main);"></div>
+          </div>
+          <p class="text-gray-800 text-lg">
+            You want to see <span class="text-black font-semibold">positive and negative factors of companies clearly</span>
+          </p>
+        </div>
+
+        <!-- Item 10 -->
+        <div class="flex items-start gap-4 p-4 rounded-lg hover:bg-gray-50 transition-colors">
+          <div class="flex-shrink-0 mt-1">
+            <div class="w-2 h-2 rounded-full" style="background-color: var(--color-accent-main);"></div>
+          </div>
+          <p class="text-gray-800 text-lg">
+            You want to <span class="text-black font-semibold">reduce time spent on analysis</span>
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Divider -->
+      <div class="border-t border-gray-200 my-10"></div>
+
+      <!-- What We Offer -->
+      <div class="text-center mb-8">
+        <h3 class="text-2xl font-bold text-black mb-4">
+          Solutions JumpriQ Provides
+        </h3>
+        <div class="grid md:grid-cols-3 gap-6 mb-8">
+
+          <div class="text-center">
+            <%= render "components/ui/icon",
+              name: "chart",
+              size: "lg",
+              color: "var(--color-primary-main)" %>
+            <p class="text-gray-800 mt-3">
+              AI-Powered<br>In-Depth Company Analysis
+            </p>
+          </div>
+
+          <div class="text-center">
+            <%= render "components/ui/icon",
+              name: "user",
+              size: "lg",
+              color: "var(--color-accent-main)" %>
+            <p class="text-gray-800 mt-3">
+              Personalized<br>Investment Advisor
+            </p>
+          </div>
+
+          <div class="text-center">
+            <%= render "components/ui/icon",
+              name: "news",
+              size: "lg",
+              color: "var(--color-secondary-light)" %>
+            <p class="text-gray-800 mt-3">
+              Real-Time<br>News Feed
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="border-t border-gray-200 my-10"></div>
+
+      <!-- Logo/Title -->
+      <div class="text-center mb-12">
+        <h1 class="text-5xl md:text-6xl font-bold mb-4" style="color: var(--color-primary-main);">
+          JumpriQ
+        </h1>
+        <p class="text-xl md:text-2xl text-black mb-2">
+          AI Investment Analysis Platform
+        </p>
+        <p class="text-gray-700">
+          Only the real insights you need from the flood of information
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="text-center mt-8 text-gray-500 text-sm">
+      <p>&copy; 2024 JumpriQ. All rights reserved.</p>
+    </div>
+
+  </div>
+
+  <!-- Email Subscription Modal -->
+  <%= render "shared/email_subscription_modal" %>
+
+</div>
